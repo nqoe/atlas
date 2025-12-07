@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -19,39 +19,76 @@ const suggestedQuestions = [
   "Where are the top strategic opportunities?",
 ]
 
-export function ChatInterface({ onClose }: { onClose: () => void }) {
+interface ChatInterfaceProps {
+  onClose: () => void
+  activeCity?: string
+  initialQuery?: string
+}
+
+export function ChatInterface({ onClose, activeCity = "louisville", initialQuery }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
       content:
-        "I'm your research assistant for Louisville's network intelligence. I can help you explore insights from your city report. What would you like to know?",
+        `I'm your research assistant for ${activeCity.charAt(0).toUpperCase() + activeCity.slice(1)}'s network intelligence. I can help you explore insights from your city report. What would you like to know?`,
     },
   ])
   const [input, setInput] = useState("")
   const [isThinking, setIsThinking] = useState(false)
+  
+  // Use a ref to track if we've processed the initial query to prevent double sending
+  const initialQueryProcessed = useRef(false)
 
-  const handleSend = async () => {
-    if (!input.trim()) return
+  const handleSend = async (textInput?: string) => {
+    const messageText = textInput || input
+    if (!messageText.trim()) return
 
-    const userMessage = input
+    const userMessage = messageText
     setInput("")
     setMessages((prev) => [...prev, { role: "user", content: userMessage }])
     setIsThinking(true)
 
-    // Simulate AI response
-    setTimeout(() => {
+    try {
+      const history = messages.map(m => ({ role: m.role, content: m.content }))
+      
+      const response = await fetch(`/api/city-chat/${activeCity}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMessage, history }),
+      })
+
+      if (!response.ok) throw new Error("Failed to get response")
+
+      const data = await response.json()
+      
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content:
-            "Based on the Louisville Network Report, there are three key areas where high poverty meets limited church presence: Newburg (22% poverty rate, only 4 active churches), Shively West (26% poverty rate, 3 churches), and Portland (24% poverty rate, 5 churches). These neighborhoods represent significant opportunities for strategic church planting or partnership expansion.",
-          sources: ["Louisville Demographics Report", "Church Location Analysis", "Community Needs Assessment"],
+          content: data.content,
+          sources: data.sources,
         },
       ])
+    } catch (error) {
+      console.error("Chat error:", error)
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "I'm sorry, I encountered an error while analyzing the documents. Please try again.",
+        },
+      ])
+    } finally {
       setIsThinking(false)
-    }, 1500)
+    }
   }
+
+  useEffect(() => {
+    if (initialQuery && !initialQueryProcessed.current) {
+      initialQueryProcessed.current = true
+      handleSend(initialQuery)
+    }
+  }, [initialQuery])
 
   return (
     <div className="h-full flex flex-col">
@@ -76,7 +113,7 @@ export function ChatInterface({ onClose }: { onClose: () => void }) {
                   message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
                 }`}
               >
-                <p className="text-sm leading-relaxed">{message.content}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
                 {message.sources && (
                   <div className="mt-2 pt-2 border-t border-border/20">
                     <p className="text-xs opacity-70 mb-1">Sources:</p>
@@ -105,13 +142,13 @@ export function ChatInterface({ onClose }: { onClose: () => void }) {
       </ScrollArea>
 
       {/* Suggested Questions */}
-      {messages.length === 1 && (
+      {messages.length === 1 && !isThinking && (
         <div className="p-4 border-t border-border space-y-2">
           <p className="text-xs font-medium text-muted-foreground mb-2">Suggested questions:</p>
           {suggestedQuestions.map((q, i) => (
             <button
               key={i}
-              onClick={() => setInput(q)}
+              onClick={() => handleSend(q)}
               className="w-full text-left text-xs p-2 rounded-md bg-secondary hover:bg-secondary/80 text-secondary-foreground transition-colors"
             >
               {q}
@@ -130,7 +167,7 @@ export function ChatInterface({ onClose }: { onClose: () => void }) {
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
             className="flex-1"
           />
-          <Button onClick={handleSend} size="icon">
+          <Button onClick={() => handleSend()} size="icon">
             <Send className="w-4 h-4" />
           </Button>
         </div>

@@ -1,0 +1,510 @@
+# Athena Website - Client Coding Standards
+
+## Project Overview
+This is the Athena website project built with Next.js, React, TypeScript, and Tailwind CSS. The codebase follows strict organization standards for enterprise-level development.
+
+## File Structure Standards
+```
+src/
+├── api/              # API client and endpoint definitions
+├── components/       # All React components
+│   ├── common/       # Shared UI components (ErrorBoundary, GradientText)
+│   ├── feature/      # Feature-specific components (hero, animations)
+│   ├── layout/       # Layout components (Header, Footer, RootLayout)
+│   └── ui/           # Reusable UI components (shadcn/ui)
+├── hooks/            # Custom React hooks
+├── pages/            # Route pages (apply, signin, signup)
+├── store/            # State management (prepared for Redux)
+├── styles/           # Global CSS and Tailwind styles
+├── types/            # TypeScript type definitions
+└── utils/            # Utility functions and helpers
+```
+
+## Import Path Standards
+- Use `@/src/*` for all internal imports
+- Examples:
+  ```typescript
+  import { cn } from "@/src/utils/utils";
+  import MultiStepForm from "@/src/components/ui/multi-step-form";
+  import type { FormData } from "@/src/types";
+  ```
+
+## React Component Standards
+
+### Naming Conventions
+- **Components**: PascalCase (e.g., `ErrorBoundary`, `GradientText`)
+- **Functions**: camelCase (e.g., `updateFormData`, `isStepValid`)
+- **Files**: kebab-case for CSS, PascalCase for components
+- **TypeScript interfaces**: PascalCase with Props suffix (e.g., `MultiStepFormProps`)
+
+### Component Structure
+```typescript
+import React, { useCallback, useMemo } from 'react';
+import type { ComponentProps } from '@/src/types';
+
+interface ComponentNameProps {
+  // Props interface
+}
+
+const ComponentName: React.FC<ComponentNameProps> = ({ prop1, prop2 }) => {
+  // Hooks first
+  const memoizedValue = useMemo(() => {
+    // Expensive calculations
+  }, [dependencies]);
+
+  const handleCallback = useCallback(() => {
+    // Event handlers
+  }, [dependencies]);
+
+  // Render
+  return (
+    <div>
+      {/* JSX content */}
+    </div>
+  );
+};
+
+export default ComponentName;
+```
+
+### Performance Requirements
+- **ALWAYS** use `React.memo` for components that receive props
+- **ALWAYS** use `useCallback` for event handlers passed as props
+- **ALWAYS** use `useMemo` for expensive calculations
+- Implement lazy loading for route-level components
+
+### TypeScript Requirements
+- **STRICT** TypeScript mode enabled
+- All props must have TypeScript interfaces
+- Use centralized type definitions in `@/src/types/index.ts`
+- No `any` types allowed - use proper typing
+- Export types alongside components when needed
+
+## Accessibility Standards (WCAG 2.1)
+- **REQUIRED**: Semantic HTML elements with proper roles
+- **REQUIRED**: ARIA attributes (`aria-labelledby`, `aria-describedby`, `aria-invalid`)
+- **REQUIRED**: Keyboard navigation support
+- **REQUIRED**: Focus management with visible focus indicators
+- **REQUIRED**: Screen reader friendly labels
+- **REQUIRED**: Proper heading hierarchy (h1 → h2 → h3)
+
+### Accessibility Example
+```tsx
+<Card className="border-0" role="region" aria-labelledby="step-title">
+  <CardTitle id="step-title" className="text-3xl text-cyan-900">
+    Form Section
+  </CardTitle>
+  <Input
+    id="inputField"
+    aria-describedby="inputField-error"
+    aria-invalid={hasError ? "true" : "false"}
+    required
+  />
+</Card>
+```
+
+## CSS Standards
+- Use **CSS Modules** for component-specific styles
+- File naming: `ComponentName.module.css`
+- Use **Tailwind CSS** for utility-first styling
+- 2-space indentation for CSS
+- Include accessibility focus styles
+- Organize CSS with comments
+
+### CSS Module Example
+```css
+/* -------------------------
+   Component Name Styles
+------------------------- */
+
+.container {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Focus styles for accessibility */
+.container:focus-within {
+  outline: 2px solid #4079ff;
+  outline-offset: 2px;
+}
+```
+
+## Security Standards
+- **ALWAYS** sanitize user inputs using `@/src/utils/security`
+- **ALWAYS** validate file uploads
+- **NEVER** use `dangerouslySetInnerHTML` without DOMPurify
+- Use secure headers in API calls
+- Implement proper error handling without exposing sensitive data
+
+### Security Example
+```typescript
+import { sanitizeTextInput, validateFileUpload } from '@/src/utils/security';
+
+const handleInput = (value: string) => {
+  const sanitized = sanitizeTextInput(value, 100);
+  // Use sanitized value
+};
+```
+
+## Error Handling Standards
+- Use the global `ErrorBoundary` from `@/src/components/common/ErrorBoundary`
+- Implement proper try-catch blocks for async operations
+- Provide user-friendly error messages
+- Log errors appropriately without exposing sensitive information
+
+## Testing Requirements
+- **Target**: 80% code coverage
+- Use **Cypress** for component and E2E testing
+- Test files location: `cypress/component/` and `cypress/e2e/`
+- Include accessibility testing in component tests
+- Test user interactions and form validations
+
+## API Standards
+- Use the structured API client from `@/src/api/client.ts`
+- Organize endpoints by feature in `@/src/api/`
+- Implement proper error handling for API calls
+- Use TypeScript interfaces for API responses
+- Include security headers in all requests
+
+## Code Quality Requirements
+- **ESLint**: Must pass all linting rules
+- **Prettier**: Code must be formatted consistently
+- **TypeScript**: Zero TypeScript errors allowed
+- **Performance**: All components must be optimized with React performance patterns
+- **Accessibility**: Must pass WCAG 2.1 AA standards
+
+## Development Commands
+```bash
+# Development
+npm run dev          # Start development server
+
+# Code Quality
+npm run lint         # Check code quality
+npm run lint:fix     # Auto-fix linting issues
+npm run format       # Format code with Prettier
+
+# Testing
+npm run test         # Run Cypress tests
+npm run test:e2e     # Run E2E tests
+npm run test:component # Run component tests
+```
+
+## Git Standards
+- Use conventional commit messages
+- Branch naming: `feature/description`, `fix/description`, `chore/description`
+- Always run linting and formatting before commits
+- Include tests for new features
+
+## Environment Variables
+- Use `.env.local` for local development
+- Never commit environment files
+- Follow the pattern in `.env.example`
+- Separate client (`NEXT_PUBLIC_`) and server variables
+
+## Performance Standards
+- Implement lazy loading for non-critical components
+- Use dynamic imports for large dependencies
+- Optimize images and assets
+- Monitor bundle size and performance metrics
+- Use React DevTools Profiler for performance analysis
+
+## Documentation Standards
+- Document complex functions with JSDoc comments
+- Update README.md for new features
+- Maintain component documentation
+- Include examples for reusable components
+
+# React Best Practices
+
+## Purpose
+
+This document outlines best practices for React development, focusing on performance optimization, accessibility, and testing to ensure high-quality, maintainable, and user-friendly applications.
+
+## 1. Performance Optimization
+
+- **Memoization**: Use `React.memo` for components with stable props to prevent unnecessary re-renders.
+- **Hooks**: Use `useCallback` and `useMemo` for expensive computations or callbacks passed to child components.
+- **Lazy Loading**: Lazy-load non-critical components with `React.lazy` and `Suspense`.
+- **Code Splitting**: Split code at the route level using dynamic imports to reduce initial bundle size.
+
+### Example:
+
+```jsx
+import React, { Suspense, lazy } from 'react';
+
+const LazyComponent = lazy(() => import('./components/LazyComponent'));
+
+const App: React.FC = () => (
+  <Suspense fallback={<div>Loading...</div>}>
+    <LazyComponent />
+  </Suspense>
+);
+```
+
+## 2. Accessibility
+
+- Follow WCAG 2.1 guidelines for accessibility compliance.
+- Use semantic HTML elements (e.g., `<button>`, `<nav>`, `<main>`).
+- Add ARIA attributes where necessary (e.g., `aria-label`, `aria-hidden`).
+- Ensure keyboard navigation support (e.g., `tabIndex`, `onKeyDown` handlers).
+- Test with screen readers (e.g., NVDA, VoiceOver).
+
+### Example:
+
+```jsx
+<button
+  onClick={handleClick}
+  aria-label="Toggle menu"
+  className="p-2 bg-blue-500 text-white"
+>
+  Menu
+</button>
+```
+
+## 3. Testing
+
+- **Framework**: Use Cypress for both unit/component and end-to-end (E2E) testing.
+- **Coverage**: Aim for at least 80% test coverage for critical components and user flows.
+- **Integration Tests**: Test key user flows (e.g., form submissions, navigation) using Cypress E2E tests.
+- **File Structure**: Place component tests in `cypress/component` and E2E tests in `cypress/e2e`.
+
+### Example (Component Test):
+
+```jsx
+import Button from '../../src/components/common/Button';
+
+describe('Button Component', () => {
+  it('renders button with label', () => {
+    cy.mount(<Button label="Click me" onClick={() => {}} />);
+    cy.contains('Click me').should('exist');
+  });
+
+  it('triggers onClick when clicked', () => {
+    const onClick = cy.spy().as('onClickSpy');
+    cy.mount(<Button label="Click me" onClick={onClick} />);
+    cy.contains('Click me').click();
+    cy.get('@onClickSpy').should('have.been.calledOnce');
+  });
+});
+```
+
+## 4. Error Handling
+
+- Use error boundaries to catch and handle component errors gracefully.
+- Implement try-catch for async operations in `services/`.
+- Display user-friendly error messages in the UI.
+
+### Example:
+
+```jsx
+import React, { useState, ReactNode, useEffect } from 'react';
+
+interface Props {
+  children: ReactNode;
+}
+
+const ErrorBoundary: React.FC<Props> = ({ children }) => {
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    const errorHandler = (error: ErrorEvent) => {
+      console.error('Caught by ErrorBoundary:', error.error);
+      setHasError(true);
+    };
+
+    window.addEventListener('error', errorHandler);
+    window.addEventListener('unhandledrejection', errorHandler);
+
+    return () => {
+      window.removeEventListener('error', errorHandler);
+      window.removeEventListener('unhandledrejection', errorHandler);
+    };
+  }, []);
+
+  if (hasError) {
+    return <div>Something went wrong.</div>;
+  }
+
+  return <>{children}</>;
+};
+
+export default ErrorBoundary;
+```
+
+## 5. Security
+
+- Sanitize user inputs to prevent XSS attacks (use libraries like `dompurify`).
+- Avoid direct DOM manipulation; rely on React's state and props.
+- Store sensitive data (e.g., API keys) in `.env` files.
+- Use HTTPS for API calls and configure CORS correctly.
+
+## 6. Code Quality
+
+- Run ESLint and Prettier before committing code.
+- Use meaningful names for variables, functions, and components.
+- Keep components small and focused (single responsibility principle).
+- Avoid deeply nested JSX; extract logic to hooks or utilities.
+
+# React Coding Standards
+
+## Purpose
+
+This document outlines coding standards for React projects, covering project setup, naming conventions, file structure, hooks usage, and props handling to ensure consistency and maintainability.
+
+---
+
+## 1. Project Setup
+
+- **Framework**: React 19.x or higher  
+- **Package Manager**: npm or Yarn (specify in README)  
+- **Bundler**: Vite or Webpack for new projects  
+- **Language**: TypeScript for type safety unless justified  
+- **Styling**: Tailwind CSS  
+- **Linter**: ESLint with `eslint-plugin-react` and `eslint-plugin-react-hooks`  
+- **Formatter**: Prettier with shared `.prettierrc` configuration  
+
+---
+
+## 2. File Structure
+
+```
+src/
+├── assets/       # Static files (images, fonts)
+├── components/   # Reusable components
+│   ├── common/   # Shared UI (Button, Modal)
+│   ├── feature/  # Feature-specific UI
+├── hooks/        # Custom hooks
+├── pages/        # Route pages
+├── router/       # App routing
+├── store/        # Redux state
+├── api/          # API client (axios)
+├── utils/        # Helpers & utilities
+├── styles/       # Global/Tailwind styles
+├── layout/       # Layout components
+├── types/        # TS types
+├── App.tsx       # Root component
+├── index.tsx     # App entry
+```
+
+---
+
+## 3. Naming Conventions
+
+- **Components**: PascalCase (Button.tsx, UserProfile.tsx)  
+- **Hooks**: Prefix with `use` (useFetchData)  
+- **Files**: PascalCase for components, camelCase for utilities/services (fetchData.ts)  
+- **Variables/Functions**: camelCase (handleClick)  
+- **Constants**: UPPER_SNAKE_CASE (API_BASE_URL)  
+
+---
+
+## 4. Component Structure
+
+- **Functional Components**: Use functional components with hooks  
+- **File Organization**: Each component in its own file under `components/`  
+- **Subfolders**: Group related components in feature-specific folders  
+- **Default Exports**: Export components as default  
+
+**Example:**
+
+```tsx
+// src/components/common/Button.tsx
+import React from 'react';
+
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  className?: string;
+}
+
+const Button: React.FC<ButtonProps> = ({ label, onClick, disabled = false, className = '' }) => {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 ${className}`}
+      aria-label={label}
+    >
+      {label}
+    </button>
+  );
+};
+
+export default Button;
+```
+
+---
+
+## 5. Hooks Usage
+
+- Place custom hooks in `hooks/` (e.g., useAuth.ts)  
+- Follow **React hook rules** (call hooks at the top level, not inside loops/conditions)  
+- Use descriptive names for hooks  
+
+**Example:**
+
+```ts
+// src/hooks/useCounter.ts
+import { useState } from 'react';
+
+export const useCounter = (initialValue: number = 0) => {
+  const [count, setCount] = useState(initialValue);
+
+  const increment = () => setCount(count + 1);
+  const decrement = () => setCount(count - 1);
+
+  return { count, increment, decrement };
+};
+```
+
+---
+
+## 6. Props Handling
+
+- Define props using TypeScript interfaces  
+- Use default values for optional props  
+- Destructure props in parameters for readability  
+- Avoid deep prop drilling; use **Redux** for global data  
+
+**Example:**
+
+```ts
+interface UserCardProps {
+  name: string;
+  email?: string;
+}
+
+const UserCard: React.FC<UserCardProps> = ({ name, email = 'N/A' }) => {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>{email}</p>
+    </div>
+  );
+};
+```
+
+## CRITICAL RULES
+1. **NEVER** break the established file structure
+2. **ALWAYS** use the `@/src/*` import pattern
+3. **ALWAYS** implement performance optimizations (memo, callback, useMemo)
+4. **ALWAYS** include accessibility attributes
+5. **ALWAYS** use TypeScript interfaces
+6. **ALWAYS** sanitize user inputs
+7. **ALWAYS** test new components
+8. **NEVER** use `any` types
+9. **NEVER** skip error boundaries
+10. **NEVER** commit code that doesn't pass linting
+
+## Current Development Status
+- ✅ Development server running on http://localhost:3001 (port 3000 was in use)
+- ✅ All organization standards implemented
+- ✅ File structure reorganization complete
+- ✅ Import paths updated and working
+- ✅ Performance optimizations applied
+- ✅ Accessibility standards implemented
+- ✅ Security measures in place
+- ✅ Testing framework configured
+
+Follow these standards religiously to maintain code quality and consistency across the Athena website project.

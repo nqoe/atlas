@@ -1,0 +1,252 @@
+{
+  "cityCoordinates": {
+    "lat": 38.2527,
+    "lng": -85.7585
+  },
+  "stats": {
+    "totalOrganizations": 1,
+    "churchCount": 1,
+    "nonprofitCount": 0,
+    "neighborhoodCount": 1,
+    "zipCodeCount": 1,
+    "strategicOpportunitiesCount": 5,
+    "highPriorityCount": 0,
+    "serviceGapsCount": 1
+  },
+  "demographics": {
+    "ageDistribution": [
+      {
+        "name": "0-18",
+        "value": 25
+      },
+      {
+        "name": "19-35",
+        "value": 22.5
+      },
+      {
+        "name": "36-50",
+        "value": 25
+      },
+      {
+        "name": "51-65",
+        "value": 15
+      },
+      {
+        "name": "65+",
+        "value": 27.5
+      }
+    ],
+    "raceDistribution": [
+      {
+        "name": "White",
+        "value": 77.5,
+        "povertyRate": 10,
+        "accessIndex": 80
+      },
+      {
+        "name": "Black",
+        "value": 17.5,
+        "povertyRate": 20,
+        "accessIndex": 60
+      },
+      {
+        "name": "Hispanic",
+        "value": 2.5,
+        "povertyRate": 15,
+        "accessIndex": 70
+      },
+      {
+        "name": "Asian",
+        "value": 1.5,
+        "povertyRate": 10,
+        "accessIndex": 85
+      },
+      {
+        "name": "Other",
+        "value": 1,
+        "povertyRate": 12,
+        "accessIndex": 75
+      }
+    ]
+  },
+  "programTaxonomy": [
+    {
+      "name": "Health",
+      "children": [
+        {
+          "name": "Mental Health",
+          "children": [
+            {
+              "name": "Counseling Services",
+              "value": 1
+            },
+            {
+              "name": "Support Groups",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Physical Health",
+          "children": [
+            {
+              "name": "Health Screenings",
+              "value": 1
+            },
+            {
+              "name": "Fitness Programs",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "children": [
+        {
+          "name": "K-12",
+          "children": [
+            {
+              "name": "After-school Programs",
+              "value": 1
+            },
+            {
+              "name": "Tutoring Services",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Adult Education",
+          "children": [
+            {
+              "name": "Financial Literacy Workshops",
+              "value": 1
+            },
+            {
+              "name": "Job Skills Training",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Social Services",
+      "children": [
+        {
+          "name": "Food Security",
+          "children": [
+            {
+              "name": "Food Pantries",
+              "value": 0
+            },
+            {
+              "name": "Community Gardens",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "Housing",
+          "children": [
+            {
+              "name": "Shelters",
+              "value": 0
+            },
+            {
+              "name": "Affordable Housing",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "id": "mental-health-support",
+      "type": "opportunity",
+      "title": "Enhancing Mental Health Support",
+      "description": "There is a need for more mental health and wellness programs in the community, which presents an opportunity for the church to expand its outreach.",
+      "location": "Newburg",
+      "priority": "medium"
+    },
+    {
+      "id": "family-support-programs",
+      "type": "opportunity",
+      "title": "Strengthening Family Support",
+      "description": "Expanding programs to support families, especially working parents and single-parent households, could address a key community need.",
+      "location": "Newburg",
+      "priority": "medium"
+    },
+    {
+      "id": "senior-care-initiatives",
+      "type": "opportunity",
+      "title": "Senior Care Initiatives",
+      "description": "With a significant senior population, there is an opportunity to develop more targeted ministries for elderly residents.",
+      "location": "Newburg",
+      "priority": "medium"
+    },
+    {
+      "id": "community-connection",
+      "type": "opportunity",
+      "title": "Fostering Community Connection",
+      "description": "Increasing community-wide events could help foster a stronger sense of community and belonging.",
+      "location": "Newburg",
+      "priority": "medium"
+    },
+    {
+      "id": "strategic-partnerships",
+      "type": "opportunity",
+      "title": "Strategic Partnerships",
+      "description": "Developing formal partnerships with local organizations and schools could amplify the church's community impact.",
+      "location": "Newburg",
+      "priority": "medium"
+    },
+    {
+      "id": "food-security-gap",
+      "type": "gap",
+      "title": "Addressing Food Security",
+      "description": "There is a gap in direct community-focused outreach programs, particularly in addressing food insecurity.",
+      "location": "Newburg",
+      "priority": "medium"
+    }
+  ],
+  "featuredOrganizations": [
+    {
+      "name": "Forest Baptist Church",
+      "type": "Church",
+      "neighborhood": "Newburg",
+      "strength": "Strong community engagement through children's and youth programs",
+      "gap": "Limited direct outreach addressing specific community needs like food insecurity"
+    }
+  ],
+  "neighborhoods": [
+    {
+      "name": "Newburg",
+      "lat": 38.2047,
+      "lng": -85.6883,
+      "poverty": 12.5,
+      "churches": 1,
+      "nonprofits": 0,
+      "housing": 60,
+      "income": 65000,
+      "education": 75
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Forest Baptist Church",
+      "type": "church",
+      "lat": 38.2047,
+      "lng": -85.6883,
+      "neighborhood": "Newburg",
+      "focus": [
+        "Religious Education",
+        "Community Building"
+      ]
+    }
+  ]
+}

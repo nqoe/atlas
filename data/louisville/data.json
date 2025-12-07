@@ -1,0 +1,385 @@
+{
+  "cityCoordinates": {
+    "lat": 38.2527,
+    "lng": -85.7585
+  },
+  "stats": {
+    "totalOrganizations": 7,
+    "churchCount": 4,
+    "nonprofitCount": 3,
+    "neighborhoodCount": 8,
+    "zipCodeCount": 5,
+    "strategicOpportunitiesCount": 7,
+    "highPriorityCount": 2,
+    "serviceGapsCount": 1
+  },
+  "demographics": {
+    "ageDistribution": [
+      {
+        "name": "0-18",
+        "value": 20
+      },
+      {
+        "name": "19-35",
+        "value": 35
+      },
+      {
+        "name": "36-50",
+        "value": 25
+      },
+      {
+        "name": "51-65",
+        "value": 15
+      },
+      {
+        "name": "65+",
+        "value": 5
+      }
+    ],
+    "raceDistribution": [
+      {
+        "name": "White",
+        "value": 83.7,
+        "povertyRate": 10,
+        "accessIndex": 80
+      },
+      {
+        "name": "Black",
+        "value": 8.4,
+        "povertyRate": 25,
+        "accessIndex": 60
+      },
+      {
+        "name": "Hispanic",
+        "value": 3,
+        "povertyRate": 15,
+        "accessIndex": 70
+      },
+      {
+        "name": "Asian",
+        "value": 2,
+        "povertyRate": 10,
+        "accessIndex": 75
+      },
+      {
+        "name": "Other",
+        "value": 2.9,
+        "povertyRate": 15,
+        "accessIndex": 65
+      }
+    ]
+  },
+  "programTaxonomy": [
+    {
+      "name": "Social Services",
+      "children": [
+        {
+          "name": "Food Security",
+          "children": [
+            {
+              "name": "Food Pantries",
+              "value": 10
+            },
+            {
+              "name": "Community Gardens",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "name": "Housing",
+          "children": [
+            {
+              "name": "Shelters",
+              "value": 8
+            },
+            {
+              "name": "Affordable Housing",
+              "value": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "children": [
+        {
+          "name": "Mental Health",
+          "children": [
+            {
+              "name": "Counseling",
+              "value": 15
+            },
+            {
+              "name": "Support Groups",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "name": "Substance Abuse",
+          "children": [
+            {
+              "name": "Rehabilitation Programs",
+              "value": 6
+            },
+            {
+              "name": "Harm Reduction Services",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "children": [
+        {
+          "name": "K-12",
+          "children": [
+            {
+              "name": "After-school Programs",
+              "value": 20
+            },
+            {
+              "name": "Tutoring",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "name": "Adult Education",
+          "children": [
+            {
+              "name": "Workshops",
+              "value": 10
+            },
+            {
+              "name": "Literacy Programs",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "id": "minister-in-gentrifying-context",
+      "type": "opportunity",
+      "title": "Minister Authentically in a Gentrifying Context",
+      "description": "Develop a 'Theology of Place' to address gentrification and hold community listening sessions to understand neighborhood concerns.",
+      "location": "Germantown",
+      "priority": "high"
+    },
+    {
+      "id": "humble-partnership",
+      "type": "opportunity",
+      "title": "Shift to Humble Partnership",
+      "description": "Leverage existing community infrastructure by partnering with local associations and offering church space for community use.",
+      "location": "Germantown",
+      "priority": "medium"
+    },
+    {
+      "id": "digital-front-door",
+      "type": "opportunity",
+      "title": "Build and Centralize the Digital Front Door",
+      "description": "Establish a professional digital presence on social media and YouTube to enhance community outreach.",
+      "location": "Germantown",
+      "priority": "high"
+    },
+    {
+      "id": "untold-story",
+      "type": "opportunity",
+      "title": "Tell the Untold Story",
+      "description": "Highlight the pastor's trail-building ministry and the church's community through digital storytelling.",
+      "location": "Germantown",
+      "priority": "medium"
+    },
+    {
+      "id": "affordable-housing",
+      "type": "opportunity",
+      "title": "Address Affordable Housing",
+      "description": "Partner with local housing organizations to focus on affordable housing initiatives.",
+      "location": "Germantown",
+      "priority": "medium"
+    },
+    {
+      "id": "faith-based-advocacy",
+      "type": "opportunity",
+      "title": "Develop a Voice for Faith-Based Public Advocacy",
+      "description": "Engage in non-partisan advocacy for local policy issues like affordable housing and neighborhood preservation.",
+      "location": "Germantown",
+      "priority": "medium"
+    },
+    {
+      "id": "network-of-partnerships",
+      "type": "opportunity",
+      "title": "Build a Network of Partnerships",
+      "description": "Establish relationships with other local leaders and organizations to foster community flourishing.",
+      "location": "Germantown",
+      "priority": "medium"
+    }
+  ],
+  "featuredOrganizations": [
+    {
+      "name": "Redeemer Presbyterian Church",
+      "type": "Church",
+      "neighborhood": "Germantown",
+      "strength": "Strong internal community and relational warmth",
+      "gap": "Limited external engagement and visibility in the community"
+    }
+  ],
+  "neighborhoods": [
+    {
+      "name": "Germantown",
+      "lat": 38.2527,
+      "lng": -85.7585,
+      "poverty": 28,
+      "churches": 4,
+      "nonprofits": 2,
+      "housing": 65,
+      "income": 38000,
+      "education": 72
+    },
+    {
+      "name": "Highlands",
+      "lat": 38.2417,
+      "lng": -85.7293,
+      "poverty": 12,
+      "churches": 6,
+      "nonprofits": 5,
+      "housing": 82,
+      "income": 62000,
+      "education": 89
+    },
+    {
+      "name": "Portland",
+      "lat": 38.2728,
+      "lng": -85.7885,
+      "poverty": 42,
+      "churches": 8,
+      "nonprofits": 3,
+      "housing": 45,
+      "income": 24000,
+      "education": 58
+    },
+    {
+      "name": "Smoketown",
+      "lat": 38.2385,
+      "lng": -85.7352,
+      "poverty": 45,
+      "churches": 12,
+      "nonprofits": 4,
+      "housing": 38,
+      "income": 21000,
+      "education": 52
+    },
+    {
+      "name": "West End",
+      "lat": 38.2451,
+      "lng": -85.8012,
+      "poverty": 52,
+      "churches": 15,
+      "nonprofits": 6,
+      "housing": 32,
+      "income": 18000,
+      "education": 48
+    },
+    {
+      "name": "St. Matthews",
+      "lat": 38.2534,
+      "lng": -85.6558,
+      "poverty": 8,
+      "churches": 5,
+      "nonprofits": 4,
+      "housing": 88,
+      "income": 78000,
+      "education": 92
+    },
+    {
+      "name": "Shawnee",
+      "lat": 38.2215,
+      "lng": -85.8124,
+      "poverty": 38,
+      "churches": 10,
+      "nonprofits": 5,
+      "housing": 42,
+      "income": 26000,
+      "education": 55
+    },
+    {
+      "name": "Butchertown",
+      "lat": 38.2628,
+      "lng": -85.7312,
+      "poverty": 18,
+      "churches": 3,
+      "nonprofits": 2,
+      "housing": 72,
+      "income": 52000,
+      "education": 78
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Movement Church",
+      "type": "church",
+      "lat": 38.2527,
+      "lng": -85.7585,
+      "neighborhood": "Germantown",
+      "focus": ["Youth", "Community Development"]
+    },
+    {
+      "name": "Louisville Urban League",
+      "type": "nonprofit",
+      "lat": 38.2385,
+      "lng": -85.7352,
+      "neighborhood": "Smoketown",
+      "focus": ["Education", "Workforce"]
+    },
+    {
+      "name": "Sojourn Church",
+      "type": "church",
+      "lat": 38.2417,
+      "lng": -85.7293,
+      "neighborhood": "Highlands",
+      "focus": ["Family", "Discipleship"]
+    },
+    {
+      "name": "Dare to Care",
+      "type": "nonprofit",
+      "lat": 38.2451,
+      "lng": -85.8012,
+      "neighborhood": "West End",
+      "focus": ["Food Security", "Hunger Relief"]
+    },
+    {
+      "name": "Portland Promise Center",
+      "type": "nonprofit",
+      "lat": 38.2728,
+      "lng": -85.7885,
+      "neighborhood": "Portland",
+      "focus": ["Youth", "Education"]
+    },
+    {
+      "name": "Southeast Christian",
+      "type": "church",
+      "lat": 38.2534,
+      "lng": -85.6558,
+      "neighborhood": "St. Matthews",
+      "focus": ["Global Missions", "Community"]
+    },
+    {
+      "name": "Redeemer Presbyterian Church",
+      "type": "church",
+      "lat": 38.2382,
+      "lng": -85.7233,
+      "neighborhood": "Germantown",
+      "focus": [
+        "Community Engagement",
+        "Theological Education"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "cityCoordinates": {
+    "lat": 36.3087,
+    "lng": -86.6197
+  },
+  "stats": {
+    "totalOrganizations": 15,
+    "churchCount": 1,
+    "nonprofitCount": 14,
+    "neighborhoodCount": 6,
+    "zipCodeCount": 3,
+    "strategicOpportunitiesCount": 4,
+    "highPriorityCount": 2,
+    "serviceGapsCount": 3
+  },
+  "demographics": {
+    "ageDistribution": [
+      {
+        "name": "0-18",
+        "value": 23
+      },
+      {
+        "name": "19-35",
+        "value": 20
+      },
+      {
+        "name": "36-50",
+        "value": 22
+      },
+      {
+        "name": "51-65",
+        "value": 25
+      },
+      {
+        "name": "65+",
+        "value": 10
+      }
+    ],
+    "raceDistribution": [
+      {
+        "name": "White",
+        "value": 84.5,
+        "povertyRate": 5,
+        "accessIndex": 80
+      },
+      {
+        "name": "Black",
+        "value": 9,
+        "povertyRate": 15,
+        "accessIndex": 60
+      },
+      {
+        "name": "Hispanic",
+        "value": 4.7,
+        "povertyRate": 10,
+        "accessIndex": 70
+      },
+      {
+        "name": "Asian",
+        "value": 1.5,
+        "povertyRate": 8,
+        "accessIndex": 75
+      },
+      {
+        "name": "Other",
+        "value": 0.3,
+        "povertyRate": 12,
+        "accessIndex": 65
+      }
+    ]
+  },
+  "programTaxonomy": [
+    {
+      "name": "Health",
+      "children": [
+        {
+          "name": "Mental Health",
+          "children": [
+            {
+              "name": "Counseling",
+              "value": 2
+            },
+            {
+              "name": "Support Groups",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Physical Health",
+          "children": [
+            {
+              "name": "Fitness Programs",
+              "value": 1
+            },
+            {
+              "name": "Health Screenings",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "children": [
+        {
+          "name": "K-12",
+          "children": [
+            {
+              "name": "After-school Programs",
+              "value": 2
+            },
+            {
+              "name": "Tutoring",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Adult Education",
+          "children": [
+            {
+              "name": "Workshops",
+              "value": 1
+            },
+            {
+              "name": "Continuing Education",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Social Services",
+      "children": [
+        {
+          "name": "Food Security",
+          "children": [
+            {
+              "name": "Food Pantries",
+              "value": 1
+            },
+            {
+              "name": "Community Gardens",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Housing",
+          "children": [
+            {
+              "name": "Shelters",
+              "value": 1
+            },
+            {
+              "name": "Affordable Housing",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "id": "digital-presence-improvement",
+      "type": "opportunity",
+      "title": "Enhance Digital Presence",
+      "description": "Movement Church should prioritize the restoration and enhancement of its digital presence, particularly its official website, to effectively communicate with the community and increase engagement.",
+      "location": "Citywide",
+      "priority": "high"
+    },
+    {
+      "id": "community-outreach-expansion",
+      "type": "opportunity",
+      "title": "Expand Community Outreach",
+      "description": "Leverage the new building at 90 Volunteer Drive to expand outreach programs, focusing on identified community needs like poverty and environmental concerns.",
+      "location": "Volunteer Drive",
+      "priority": "high"
+    },
+    {
+      "id": "traffic-congestion",
+      "type": "challenge",
+      "title": "Address Traffic Congestion",
+      "description": "Hendersonville faces significant traffic issues, particularly on Highway 386. Movement Church can engage in community dialogues to explore potential solutions.",
+      "location": "Highway 386",
+      "priority": "medium"
+    },
+    {
+      "id": "environmental-stewardship",
+      "type": "challenge",
+      "title": "Promote Environmental Stewardship",
+      "description": "Address community concerns about environmental issues such as deer overpopulation and stormwater management through community initiatives.",
+      "location": "Citywide",
+      "priority": "medium"
+    }
+  ],
+  "featuredOrganizations": [
+    {
+      "name": "Movement Church",
+      "type": "Church",
+      "neighborhood": "Volunteer Drive",
+      "strength": "Community resilience and engagement",
+      "gap": "Limited digital presence"
+    }
+  ],
+  "neighborhoods": [
+    {
+      "name": "Volunteer Drive",
+      "lat": 36.3087,
+      "lng": -86.6197,
+      "poverty": 6.31,
+      "churches": 1,
+      "nonprofits": 2,
+      "housing": 100,
+      "income": 91503,
+      "education": 43.6
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Movement Church",
+      "type": "church",
+      "lat": 36.3087,
+      "lng": -86.6197,
+      "neighborhood": "Volunteer Drive",
+      "focus": [
+        "Community Engagement",
+        "Discipleship",
+        "Social Awareness"
+      ]
+    }
+  ]
+}
